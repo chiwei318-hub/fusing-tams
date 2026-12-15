@@ -265,7 +265,7 @@ export default function OrderList() {
       <Card className="border shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left" style={{ minWidth: "1100px" }}>
-            <thead className="text-xs text-muted-foreground bg-muted/50 border-b">
+            <thead className="text-xs text-foreground bg-table-head border-b [&_th]:h-[38px]">
               <tr>
                 <th className="px-3 py-3 font-semibold">單號</th>
                 <th className="px-3 py-3 font-semibold">客戶</th>
@@ -290,8 +290,8 @@ export default function OrderList() {
                 <th className="px-3 py-3 font-semibold hidden lg:table-cell">提貨地址</th>
                 <th className="px-3 py-3 font-semibold hidden lg:table-cell">到貨地址</th>
                 <th className="px-3 py-3 font-semibold hidden xl:table-cell">數量／重量</th>
-                <th className="px-3 py-3 font-semibold hidden xl:table-cell">運費</th>
-                <th className="px-3 py-3 font-semibold hidden xl:table-cell">收款</th>
+                <th className="px-3 py-3 font-semibold hidden xl:table-cell text-right">運費</th>
+                <th className="px-3 py-3 font-semibold hidden xl:table-cell text-center">收款</th>
                 <th className="px-3 py-3 font-semibold">建單時間</th>
                 <th className="px-3 py-3 font-semibold text-center">操作</th>
               </tr>
@@ -417,15 +417,15 @@ export default function OrderList() {
                       </div>
                     </td>
 
-                    {/* 運費 */}
-                    <td className="px-3 py-2.5 hidden xl:table-cell">
+                    {/* 運費（金額靠右 + 等寬數字） */}
+                    <td className="px-3 py-2.5 hidden xl:table-cell fy-num">
                       {order.totalFee != null
                         ? <span className="font-semibold text-foreground text-sm">NT${order.totalFee.toLocaleString()}</span>
                         : <span className="text-muted-foreground text-xs italic">未設定</span>}
                     </td>
 
                     {/* 收款 */}
-                    <td className="px-3 py-2.5 hidden xl:table-cell">
+                    <td className="px-3 py-2.5 hidden xl:table-cell text-center">
                       <span className={`text-xs font-semibold ${feeStatusColor[order.feeStatus ?? "unpaid"] ?? ""}`}>
                         {feeStatusLabel[order.feeStatus ?? "unpaid"] ?? "—"}
                       </span>

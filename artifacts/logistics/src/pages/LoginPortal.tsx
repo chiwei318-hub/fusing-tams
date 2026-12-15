@@ -15,7 +15,7 @@ export default function LoginPortal() {
 
       <div className="relative z-10 text-center mb-10">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl shadow-2xl mb-4"
-          style={{ background: "linear-gradient(135deg, #d97706, #f59e0b)", boxShadow: "0 12px 30px rgba(217,119,6,0.4)" }}>
+          style={{ background: "linear-gradient(135deg, #16324F, #1D4ED8)", boxShadow: "0 12px 30px rgba(29,78,216,0.4)" }}>
           <Truck className="w-9 h-9 text-white" />
         </div>
         <h1 className="text-white font-black text-2xl">富詠運輸</h1>
@@ -26,17 +26,17 @@ export default function LoginPortal() {
 
         {/* Customer */}
         <Link href="/login/customer">
-          <div className="group bg-white rounded-2xl shadow-xl shadow-black/20 p-5 cursor-pointer hover:shadow-2xl transition-all border border-slate-100 hover:border-amber-200 hover:-translate-y-0.5">
+          <div className="group bg-white rounded-2xl shadow-xl shadow-black/20 p-5 cursor-pointer hover:shadow-2xl transition-all border border-slate-100 hover:border-blue-200 hover:-translate-y-0.5">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors"
-                style={{ background: "rgba(217,119,6,0.10)" }}>
-                <User className="w-6 h-6" style={{ color: "#d97706" }} />
+                style={{ background: "rgba(29,78,216,0.10)" }}>
+                <User className="w-6 h-6" style={{ color: "#1D4ED8" }} />
               </div>
               <div className="flex-1 min-w-0">
                 <h2 className="font-black text-slate-900 text-base leading-tight">一般客戶</h2>
                 <p className="text-slate-400 text-xs mt-0.5">手機號碼 簡訊驗證</p>
               </div>
-              <ChevronRight className="w-5 h-5 text-slate-300 group-hover:translate-x-0.5 group-hover:text-amber-500 transition-all shrink-0" />
+              <ChevronRight className="w-5 h-5 text-slate-300 group-hover:translate-x-0.5 group-hover:text-blue-500 transition-all shrink-0" />
             </div>
           </div>
         </Link>
@@ -106,7 +106,7 @@ export default function LoginPortal() {
         <div className="text-center pt-2">
           <p className="text-slate-600 text-xs">
             不確定身份類型？
-            <a href="tel:0800000000" className="font-semibold ml-1 hover:underline transition-colors" style={{ color: "#fcd34d" }}>聯絡客服</a>
+            <a href="tel:0800000000" className="font-semibold ml-1 hover:underline transition-colors" style={{ color: "#93c5fd" }}>聯絡客服</a>
           </p>
         </div>
       </div>

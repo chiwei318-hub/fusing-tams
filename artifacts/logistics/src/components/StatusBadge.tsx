@@ -1,15 +1,24 @@
 import { Badge } from "@/components/ui/badge";
 import { OrderStatus, DriverStatus } from "@workspace/api-client-react/src/generated/api.schemas";
 
+// 統一狀態標籤：企業級 token（info=操作色 / success / warning / danger / neutral）
+const BADGE = {
+  neutral: "bg-muted text-muted-foreground border-border",
+  info:    "bg-primary/10 text-primary border-primary/25",
+  warning: "bg-warning/15 text-warning border-warning/30",
+  success: "bg-success/12 text-success border-success/30",
+  danger:  "bg-destructive/12 text-destructive border-destructive/30",
+} as const;
+
 const ORDER_STATUS_CONFIG: Record<string, { label: string; className: string }> = {
-  pending:    { label: "待派車", className: "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200" },
-  assigned:   { label: "已派車", className: "bg-blue-100 text-blue-700 hover:bg-blue-200 border-blue-200" },
-  arrived:    { label: "司機到點", className: "bg-cyan-100 text-cyan-700 hover:bg-cyan-200 border-cyan-200" },
-  loading:    { label: "裝貨中", className: "bg-violet-100 text-violet-700 hover:bg-violet-200 border-violet-200" },
-  in_transit: { label: "配送中", className: "bg-amber-100 text-amber-700 hover:bg-amber-200 border-amber-200" },
-  delivered:  { label: "已完成", className: "bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-emerald-200" },
-  exception:  { label: "異常", className: "bg-orange-100 text-orange-700 hover:bg-orange-200 border-orange-300 font-bold" },
-  cancelled:  { label: "已取消", className: "bg-red-100 text-red-700 hover:bg-red-200 border-red-200" },
+  pending:    { label: "待派車", className: BADGE.neutral },
+  assigned:   { label: "已派車", className: BADGE.info },
+  arrived:    { label: "司機到點", className: BADGE.info },
+  loading:    { label: "裝貨中", className: BADGE.warning },
+  in_transit: { label: "配送中", className: BADGE.warning },
+  delivered:  { label: "已完成", className: BADGE.success },
+  exception:  { label: "異常", className: `${BADGE.danger} font-bold` },
+  cancelled:  { label: "已取消", className: BADGE.danger },
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus | string }) {
@@ -23,10 +32,10 @@ export function OrderStatusBadge({ status }: { status: OrderStatus | string }) {
 
 export function DriverStatusBadge({ status }: { status: DriverStatus | string }) {
   const config: Record<string, { label: string; className: string }> = {
-    available: { label: "可接單", className: "bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-emerald-200" },
-    busy:      { label: "忙碌中", className: "bg-amber-100 text-amber-700 hover:bg-amber-200 border-amber-200" },
-    offline:   { label: "下線",   className: "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200" },
-    on_leave:  { label: "休假中", className: "bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200" },
+    available: { label: "可接單", className: BADGE.success },
+    busy:      { label: "忙碌中", className: BADGE.warning },
+    offline:   { label: "下線",   className: BADGE.neutral },
+    on_leave:  { label: "休假中", className: BADGE.info },
   };
   const { label, className } = config[status] ?? { label: status, className: "" };
   return (
