@@ -475,6 +475,7 @@ export default function OwnerDashboard() {
 
             <Tbl
               headers={["司機","電話","指定車輛","薪資方式","費率","狀態"]}
+              align={["left","left","left","left","right","center"]}
               rows={drivers.map((d: any) => [
                 d.driver_name,
                 d.driver_phone ?? "—",
@@ -494,6 +495,7 @@ export default function OwnerDashboard() {
         {tab === "history" && (
           <Tbl
             headers={["月份","代收款","掛靠費","薪資","車輛成本","罰款","淨撥款","狀態"]}
+            align={["left","right","right","right","right","right","right","center"]}
             rows={statements.map((s: any) => [
               s.period,
               fmt(toNum(s.total_income)),
@@ -575,7 +577,8 @@ function SBadge({ status }: { status: string }) {
   return <span style={{ fontSize:10, padding:"2px 7px", borderRadius:20,
     background:`${color}18`, color, fontWeight:700 }}>{label}</span>;
 }
-function Tbl({ headers, rows, empty }: any) {
+function Tbl({ headers, rows, empty, align }: any) {
+  const colAlign = (j: number): "left" | "right" | "center" => align?.[j] ?? "left";
   return (
     <div style={{ background:"#08111f", borderRadius:12,
       border:"1px solid #1e293b", overflow:"hidden" }}>
@@ -583,7 +586,7 @@ function Tbl({ headers, rows, empty }: any) {
         <thead>
           <tr style={{ background:"#0a1628" }}>
             {headers.map((h: string, i: number) => (
-              <th key={i} style={{ padding:"8px 12px", textAlign:"left" as const,
+              <th key={i} style={{ padding:"8px 12px", textAlign:colAlign(i),
                 fontSize:10, color:"#475569", fontWeight:700,
                 textTransform:"uppercase" as const,
                 borderBottom:"1px solid #1e293b" }}>{h}</th>
@@ -597,7 +600,10 @@ function Tbl({ headers, rows, empty }: any) {
             : rows.map((row: any[], i: number) => (
               <tr key={i} style={{ borderBottom:"1px solid #0c1523" }}>
                 {row.map((cell: any, j: number) => (
-                  <td key={j} style={{ padding:"8px 12px", fontSize:12, color:"#94a3b8" }}>{cell}</td>
+                  <td key={j} style={{ padding:"8px 12px", fontSize:12, color:"#94a3b8",
+                    textAlign:colAlign(j),
+                    fontVariantNumeric: colAlign(j) === "right" ? "tabular-nums" : undefined,
+                    whiteSpace: colAlign(j) === "right" ? "nowrap" : undefined }}>{cell}</td>
                 ))}
               </tr>
             ))}
