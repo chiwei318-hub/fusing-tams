@@ -27,7 +27,7 @@ export default function Landing() {
 
   return (
     <div
-      className="h-screen w-screen overflow-hidden flex flex-col"
+      className="relative h-screen w-full overflow-hidden flex flex-col"
       style={{ background: "linear-gradient(160deg, #071829 0%, #0a2240 45%, #0f2d58 100%)" }}
     >
       {/* Subtle grid */}
