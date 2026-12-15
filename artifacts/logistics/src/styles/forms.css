@@ -1,0 +1,76 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Forms
+   ────────────────────────────────────────────────────────────────────
+   統一輸入框 / 下拉選單高度 34px、圓角 6px、對齊與欄寬。
+   表單依輸入內容決定合理欄寬，禁止所有欄位無差別等寬，
+   禁止短欄位占用整排空間。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* 表單網格：依內容決定欄寬，自動換行 */
+  .fy-form {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-section);
+    align-items: end;
+  }
+  .fy-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .fy-field__label {
+    font-size: var(--fs-aux);
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+  }
+  .fy-field__hint {
+    font-size: var(--fs-aux-sm);
+    color: hsl(var(--muted-foreground));
+  }
+  .fy-field__error {
+    font-size: var(--fs-aux-sm);
+    color: hsl(var(--destructive));
+  }
+
+  /* 依內容分配欄寬（避免無差別等寬 / 短欄占整排） */
+  .fy-col-1 { grid-column: span 1; }
+  .fy-col-2 { grid-column: span 2; }
+  .fy-col-3 { grid-column: span 3; }
+  .fy-col-4 { grid-column: span 4; }
+  .fy-col-5 { grid-column: span 5; }
+  .fy-col-6 { grid-column: span 6; }
+  .fy-col-8 { grid-column: span 8; }
+  .fy-col-12 { grid-column: span 12; }
+
+  /* 語意化原生輸入控制（供未使用 <Input>/<Select> 的元素） */
+  .fy-input,
+  .fy-select,
+  .fy-textarea {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid hsl(var(--input));
+    border-radius: var(--radius);
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    font-size: var(--fs-body);
+    line-height: 1.4;
+  }
+  .fy-textarea { height: auto; min-height: calc(var(--control-h) * 2); padding: 8px 10px; }
+  .fy-input:focus,
+  .fy-select:focus,
+  .fy-textarea:focus {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 1px hsl(var(--ring) / 0.4);
+  }
+  .fy-input::placeholder,
+  .fy-textarea::placeholder { color: hsl(var(--muted-foreground)); }
+}
+
+@layer utilities {
+  .fy-h-input { height: var(--control-h); }
+}

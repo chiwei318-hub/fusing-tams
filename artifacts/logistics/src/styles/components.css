@@ -1,0 +1,70 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Components
+   ────────────────────────────────────────────────────────────────────
+   統一卡片、狀態標籤、分隔、收合說明、彈窗骨架等共用視覺元件。
+   避免過度使用卡片與過大統計區塊；長篇說明改為收合式。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* 卡片（統一邊框/圓角/底色，避免每頁各自一套） */
+  .fy-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--card-border));
+    border-radius: var(--radius);
+    padding: var(--space-section);
+  }
+  .fy-card--pad-lg { padding: 16px; }
+
+  /* 精簡統計方塊（取代過大統計區塊） */
+  .fy-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--card-border));
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .fy-stat__label {
+    font-size: var(--fs-aux-sm);
+    color: hsl(var(--muted-foreground));
+  }
+  .fy-stat__value {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: hsl(var(--foreground));
+  }
+
+  /* ── 統一狀態標籤 ── */
+  .fy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: var(--fs-aux-sm);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .fy-badge-neutral { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); border-color: hsl(var(--border)); }
+  .fy-badge-info    { background: hsl(var(--primary) / 0.12); color: hsl(var(--primary)); border-color: hsl(var(--primary) / 0.25); }
+  .fy-badge-success { background: hsl(var(--success) / 0.12); color: hsl(var(--success)); border-color: hsl(var(--success) / 0.3); }
+  .fy-badge-warning { background: hsl(var(--warning) / 0.14); color: hsl(var(--warning)); border-color: hsl(var(--warning) / 0.3); }
+  .fy-badge-danger  { background: hsl(var(--destructive) / 0.12); color: hsl(var(--destructive)); border-color: hsl(var(--destructive) / 0.3); }
+}
+
+@layer utilities {
+  /* 收合式長說明（低頻/教學說明） */
+  .fy-collapsible-help summary {
+    cursor: pointer;
+    font-size: var(--fs-aux);
+    color: hsl(var(--primary));
+    list-style: none;
+  }
+  .fy-collapsible-help summary::-webkit-details-marker { display: none; }
+}

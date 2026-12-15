@@ -1,0 +1,99 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Design Tokens
+   ────────────────────────────────────────────────────────────────────
+   顏色 / 字體 / 字級 / 間距 / 圓角 的唯一真實來源 (single source of truth)
+   以 CSS 變數集中管理，定義於 src/index.css 的 :root 與 .dark。
+   本檔負責：基礎字體套用、字級工具類、等寬數字、捲軸、選取樣式。
+   禁止各頁面自行定義一套色票或字級；請改用這裡的 token 與工具類。
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 0;
+}
+
+@layer utilities {
+  /* ── 統一字級工具類（對應排版規範） ── */
+  .fy-page-title {
+    font-size: var(--fs-page-title);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .fy-section-title {
+    font-size: var(--fs-section-title);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .fy-body {
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+  .fy-aux {
+    font-size: var(--fs-aux);
+    line-height: 1.45;
+    color: hsl(var(--muted-foreground));
+  }
+  .fy-aux-sm {
+    font-size: var(--fs-aux-sm);
+    line-height: 1.4;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* ── 金額 / 數字：千分位 + 等寬數字 + 靠右 ── */
+  .fy-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .fy-num-center {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+/* ── 統一捲軸樣式（企業級精緻外觀） ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.5);
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.18);
+}

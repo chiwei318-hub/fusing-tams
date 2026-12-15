@@ -1,0 +1,62 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Buttons
+   ────────────────────────────────────────────────────────────────────
+   統一按鈕高度與圓角。桌機 34px；手機主要按鈕 ≥ 44px。
+   共用 <Button>（components/ui/button.tsx）已套用這些尺度，
+   此檔提供語意化工具類供非元件按鈕統一外觀，並對原生按鈕做保底。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* 語意化按鈕（供未使用 <Button> 的原生按鈕統一） */
+  .fy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--control-h);
+    padding: 0 14px;
+    border-radius: var(--radius);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    border: 1px solid transparent;
+  }
+  .fy-btn:disabled { opacity: 0.5; pointer-events: none; }
+
+  .fy-btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .fy-btn-primary:hover { background: hsl(var(--primary) / 0.9); }
+
+  .fy-btn-secondary {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border-color: hsl(var(--border));
+  }
+  .fy-btn-secondary:hover { background: hsl(var(--muted)); }
+
+  .fy-btn-outline {
+    background: transparent;
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+  }
+  .fy-btn-outline:hover { background: hsl(var(--muted)); }
+
+  .fy-btn-danger {
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+  }
+  .fy-btn-danger:hover { background: hsl(var(--destructive) / 0.9); }
+
+  .fy-btn-sm { height: 30px; padding: 0 10px; font-size: var(--fs-aux); }
+  .fy-btn-icon { width: var(--control-h); height: var(--control-h); padding: 0; }
+}
+
+@layer utilities {
+  /* 統一按鈕高度工具類 */
+  .fy-h-control { height: var(--control-h); }
+}

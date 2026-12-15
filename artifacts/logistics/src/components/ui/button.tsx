@@ -28,11 +28,11 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        // @replit changed sizes
-        default: "min-h-9 px-4 py-2",
-        sm: "min-h-8 rounded-md px-3 text-xs",
-        lg: "min-h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        // 富詠統一控制高度：桌機 34px；手機主要按鈕於 responsive.css 升至 44px
+        default: "min-h-[34px] px-4 py-2",
+        sm: "min-h-[30px] rounded-md px-3 text-xs",
+        lg: "min-h-[40px] rounded-md px-8",
+        icon: "h-[34px] w-[34px]",
       },
     },
     defaultVariants: {

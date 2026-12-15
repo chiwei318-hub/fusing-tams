@@ -1,0 +1,37 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Responsive
+   ────────────────────────────────────────────────────────────────────
+   桌機高資訊密度；手機易點擊、高對比，主要按鈕 ≥ 44px。
+   消除不必要的水平捲動；避免固定寬度造成溢出。
+   測試解析度：1920/1536/1440/1366/1280 (桌機) · 768 (平板) · 390 (手機)。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* 防止固定寬度造成水平捲動 */
+  .fy-no-x-scroll { overflow-x: hidden; }
+  .fy-min-w-0 { min-width: 0; }
+
+  /* 表單在窄螢幕自動收成單欄 */
+  @media (max-width: 767px) {
+    .fy-form { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .fy-form [class*="fy-col-"] { grid-column: span 1; }
+
+    /* 手機：主要可點擊元素加大至 44px，提高對比與易點擊 */
+    .fy-tap,
+    .fy-btn-primary,
+    .fy-btn-danger {
+      min-height: var(--tap-min);
+    }
+
+    /* 頁面內距在手機維持一致 */
+    .fy-page { padding: var(--space-page-y) var(--space-page-x); }
+  }
+
+  /* 平板：表單收成兩欄 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .fy-form [class*="fy-col-"] { grid-column: span 6; }
+  }
+}
+
+/* 全域：避免任何容器超出視窗造成整頁水平捲動 */
+html, body { max-width: 100%; }

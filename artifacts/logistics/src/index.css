@@ -2,6 +2,17 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+/* ── 富詠運輸 TMS · 全系統統一 Design System ──────────────────────────
+   共用設計架構。禁止各頁面自行設計一套樣式。
+   詳見 .cursor/rules/fuyong-ui.mdc */
+@import "./styles/design-tokens.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
+@import "./styles/tables.css";
+@import "./styles/forms.css";
+@import "./styles/buttons.css";
+@import "./styles/responsive.css";
+
 /* ── Base height (portals manage their own overflow) ── */
 html,
 body,
@@ -52,6 +63,15 @@ body,
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  /* ── 富詠 企業級狀態色（統一狀態標籤） ── */
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-danger: hsl(var(--destructive));
+  --color-danger-foreground: hsl(var(--destructive-foreground));
+  --color-table-head: hsl(var(--table-head));
+
   --color-sidebar: hsl(var(--sidebar));
   --color-sidebar-foreground: hsl(var(--sidebar-foreground));
   --color-sidebar-border: hsl(var(--sidebar-border));
@@ -81,61 +101,86 @@ body,
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* 背景：冷白 */
-  --background: 214 32% 97%;
-  --foreground: 220 42% 10%;
-  --border: 220 18% 88%;
-  --input: 220 18% 88%;
-  --ring: 221 72% 42%;
+  /* 背景 #F4F6F9：冷白 */
+  --background: 213 27% 97%;
+  --foreground: 218 54% 20%;      /* 文字 #172B4D */
+  --border: 212 27% 89%;          /* 邊框 #DCE3EB */
+  --input: 212 27% 89%;
+  --ring: 224 76% 48%;            /* 操作色 #1D4ED8 */
 
-  /* 卡片：純白 */
+  /* 卡片 #FFFFFF：純白 */
   --card: 0 0% 100%;
-  --card-foreground: 220 42% 10%;
-  --card-border: 220 18% 90%;
+  --card-foreground: 218 54% 20%;
+  --card-border: 212 27% 90%;
 
-  /* Sidebar：深邃海軍藍 */
-  --sidebar: 220 46% 10%;
+  /* Sidebar：主色 #16324F 深海軍藍 */
+  --sidebar: 211 56% 20%;
   --sidebar-foreground: 210 35% 93%;
-  --sidebar-border: 220 46% 16%;
-  --sidebar-primary: 221 72% 54%;
+  --sidebar-border: 211 40% 28%;
+  --sidebar-primary: 224 76% 56%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 220 46% 17%;
+  --sidebar-accent: 211 45% 26%;
   --sidebar-accent-foreground: 210 35% 93%;
-  --sidebar-ring: 221 72% 54%;
+  --sidebar-ring: 224 76% 56%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 220 42% 10%;
-  --popover-border: 220 18% 88%;
+  --popover-foreground: 218 54% 20%;
+  --popover-border: 212 27% 89%;
 
-  /* Primary：精緻皇家藍 */
-  --primary: 221 72% 42%;
+  /* Primary：操作色 #1D4ED8 皇家藍 */
+  --primary: 224 76% 48%;
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary：淡藍灰 */
-  --secondary: 215 28% 93%;
-  --secondary-foreground: 220 36% 22%;
+  /* Secondary / 表頭 #EAF0F6：淡藍灰 */
+  --secondary: 210 40% 94%;
+  --secondary-foreground: 218 40% 24%;
 
   /* Muted */
-  --muted: 215 28% 95%;
-  --muted-foreground: 220 14% 48%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;  /* 次要文字 #64748B */
 
-  /* Accent：琥珀金（高端感關鍵） */
-  --accent: 36 80% 46%;
-  --accent-foreground: 0 0% 100%;
+  /* Accent：中性淡藍（取代舊金色，統一企業級風格） */
+  --accent: 210 40% 93%;
+  --accent-foreground: 218 54% 20%;
 
-  --destructive: 2 68% 50%;
+  --destructive: 0 72% 51%;        /* 危險 #DC2626 */
   --destructive-foreground: 0 0% 100%;
 
-  --chart-1: 221 72% 42%;
-  --chart-2: 36 80% 46%;
-  --chart-3: 142 66% 40%;
+  /* 企業級狀態色 */
+  --success: 142 72% 29%;          /* 成功 #15803D */
+  --success-foreground: 0 0% 100%;
+  --warning: 26 90% 37%;           /* 警告 #B45309 */
+  --warning-foreground: 0 0% 100%;
+
+  /* 表頭底色 #EAF0F6 */
+  --table-head: 210 40% 94%;
+
+  --chart-1: 224 76% 48%;
+  --chart-2: 142 72% 34%;
+  --chart-3: 26 90% 42%;
   --chart-4: 258 58% 54%;
-  --chart-5: 2 68% 50%;
+  --chart-5: 199 80% 42%;
 
   --app-font-sans: 'Inter', 'Noto Sans TC', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: 0.625rem;
+  --app-font-mono: 'Roboto Mono', 'SF Mono', Menlo, monospace;
+  --radius: 0.5rem;                /* 圓角基準：控制項 rounded-md = 6px，卡片 rounded-lg = 8px */
+
+  /* ── 統一排版尺度（供共用樣式與頁面引用） ── */
+  --control-h: 34px;               /* 按鈕 / 輸入框 / 下拉選單 */
+  --table-head-h: 38px;            /* 表格表頭 */
+  --row-h: 44px;                   /* 一般資料列 40–48px */
+  --row-h-2line: 56px;             /* 雙行資料列 52–60px */
+  --fs-page-title: 20px;           /* 頁面標題 */
+  --fs-section-title: 16px;        /* 區塊標題 */
+  --fs-body: 14px;                 /* 一般文字 */
+  --fs-aux: 13px;                  /* 輔助文字 */
+  --fs-aux-sm: 12px;
+  --space-page-x: 14px;            /* 左右內距 12–16px */
+  --space-page-y: 10px;            /* 上下內距 8–12px */
+  --space-section: 10px;           /* 區塊間距 8–12px */
+  --space-element: 7px;            /* 元件間距 6–8px */
+  --tap-min: 44px;                 /* 手機主要按鈕最小高度 */
 
   --shadow-2xs: 0px 1px 2px 0px rgba(15,25,50,0.04);
   --shadow-xs: 0px 1px 3px 0px rgba(15,25,50,0.07);
@@ -194,22 +239,28 @@ body,
   --popover-foreground: 210 38% 96%;
   --popover-border: 220 36% 15%;
 
-  --primary: 221 72% 58%;
+  --primary: 224 76% 62%;
   --primary-foreground: 0 0% 100%;
   --secondary: 220 36% 15%;
   --secondary-foreground: 210 38% 96%;
   --muted: 220 36% 15%;
   --muted-foreground: 215 18% 62%;
-  --accent: 36 80% 50%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 2 62% 52%;
+  --accent: 220 36% 18%;
+  --accent-foreground: 210 38% 96%;
+  --destructive: 0 68% 56%;
   --destructive-foreground: 0 0% 100%;
 
-  --chart-1: 221 72% 58%;
-  --chart-2: 36 80% 50%;
-  --chart-3: 142 66% 52%;
-  --chart-4: 258 58% 62%;
-  --chart-5: 2 62% 52%;
+  --success: 142 60% 46%;
+  --success-foreground: 0 0% 100%;
+  --warning: 32 86% 52%;
+  --warning-foreground: 0 0% 100%;
+  --table-head: 220 36% 15%;
+
+  --chart-1: 224 76% 62%;
+  --chart-2: 142 60% 50%;
+  --chart-3: 32 86% 54%;
+  --chart-4: 258 58% 66%;
+  --chart-5: 199 80% 56%;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.35);
   --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.35);

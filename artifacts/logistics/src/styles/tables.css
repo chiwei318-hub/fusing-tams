@@ -1,0 +1,70 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Tables
+   ────────────────────────────────────────────────────────────────────
+   統一表格：表頭 38px、一般列 40–48px、雙行列 52–60px、圓角 6px、
+   表頭底色 #EAF0F6。資料表格使用全部可用寬度。
+   對齊規範：
+     日期/時間/工號/姓名/車牌/狀態/操作按鈕 → 水平置中；
+     客戶/地址/路線/備註 → 靠左；
+     金額/運費/薪資/成本/損益 → 靠右（千分位 + 等寬數字）。
+   所有欄位垂直置中。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .fy-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--card));
+  }
+
+  .fy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body);
+  }
+
+  .fy-table thead th {
+    height: var(--table-head-h);
+    padding: 0 10px;
+    background: hsl(var(--table-head));
+    color: hsl(var(--foreground));
+    font-weight: 600;
+    font-size: var(--fs-aux);
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-bottom: 1px solid hsl(var(--border));
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .fy-table tbody td {
+    height: var(--row-h);
+    padding: 6px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid hsl(var(--border) / 0.7);
+    color: hsl(var(--foreground));
+  }
+
+  .fy-table tbody tr:last-child td { border-bottom: 0; }
+  .fy-table tbody tr:hover { background: hsl(var(--muted) / 0.6); }
+  .fy-table tbody tr[data-selected="true"] { background: hsl(var(--primary) / 0.08); }
+
+  .fy-table--2line tbody td { height: var(--row-h-2line); }
+}
+
+@layer utilities {
+  /* 欄位對齊工具類（依資料類型套用） */
+  .fy-cell-center { text-align: center; }
+  .fy-cell-left { text-align: left; }
+  .fy-cell-right { text-align: right; }
+  .fy-cell-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    white-space: nowrap;
+  }
+}

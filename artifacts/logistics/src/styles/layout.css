@@ -1,0 +1,79 @@
+/* ════════════════════════════════════════════════════════════════════
+   富詠運輸 TMS · Layout
+   ────────────────────────────────────────────────────────────────────
+   統一頁面骨架、內距、區塊間距、工具列、導覽骨架。
+   排版規範：
+     主內容寬度 100% 可用空間；左右內距 12–16px；上下內距 8–12px；
+     區塊間距 8–12px；元件間距 6–8px。
+   桌機高資訊密度；手機易點擊、高對比。
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* 頁面容器：佔滿可用寬度，統一內距 */
+  .fy-page {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--space-page-y) var(--space-page-x);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+  }
+
+  /* 頁首列：標題 + 右側操作，橫向排列 */
+  .fy-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-element);
+    min-height: var(--control-h);
+  }
+  .fy-page-header__title {
+    font-size: var(--fs-page-title);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 區塊 */
+  .fy-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-element);
+  }
+  .fy-section__title {
+    font-size: var(--fs-section-title);
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  /* 工具列：搜尋 / 篩選 / 日期 / 常用操作 → 優先橫向排列 */
+  .fy-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-element);
+  }
+  .fy-toolbar__spacer {
+    margin-left: auto;
+  }
+
+  /* 高資訊密度網格（自動排列統計/卡片，避免過大統計區塊） */
+  .fy-grid {
+    display: grid;
+    gap: var(--space-section);
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@layer utilities {
+  /* 統一內距/間距工具類 */
+  .fy-px { padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
+  .fy-py { padding-top: var(--space-page-y); padding-bottom: var(--space-page-y); }
+  .fy-gap-section { gap: var(--space-section); }
+  .fy-gap-element { gap: var(--space-element); }
+}
