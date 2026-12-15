@@ -99,9 +99,9 @@ export default function AdminHome({ onTabChange }: AdminHomeProp) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Banner */}
-      <div className="rounded-2xl p-6 text-white relative overflow-hidden"
+      <div className="rounded-2xl p-5 text-white relative overflow-hidden"
         style={{ background: "linear-gradient(140deg, #071829 0%, #0c2444 50%, #0f2d58 100%)" }}>
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
           style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "36px 36px" }} />

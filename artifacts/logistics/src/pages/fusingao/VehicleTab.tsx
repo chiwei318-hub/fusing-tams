@@ -496,22 +496,28 @@ export default function VehicleTab() {
         <div className="border rounded-lg overflow-hidden overflow-x-auto">
           <table className="w-full text-xs min-w-[700px]">
             <thead className="bg-muted/60 text-muted-foreground"><tr>
-              {["車號","車牌","分公司","車輛種類/型式","廠牌","出廠年月","最大載重","燃料","狀態","操作"].map(h=><th key={h} className="p-2.5 text-left whitespace-nowrap">{h}</th>)}
+              {[
+                { h: "車號", a: "text-left" }, { h: "車牌", a: "text-left" },
+                { h: "分公司", a: "text-left" }, { h: "車輛種類/型式", a: "text-left" },
+                { h: "廠牌", a: "text-left" }, { h: "出廠年月", a: "text-center" },
+                { h: "最大載重", a: "text-right" }, { h: "燃料", a: "text-center" },
+                { h: "狀態", a: "text-center" }, { h: "操作", a: "text-center" },
+              ].map(({ h, a })=><th key={h} className={`p-2.5 ${a} whitespace-nowrap`}>{h}</th>)}
             </tr></thead>
             <tbody className="divide-y">
               {vehicles.map(v=>(
                 <tr key={v.id} className="hover:bg-muted/20 transition-colors">
-                  <td className="p-2.5 font-mono text-muted-foreground">{v.vehicle_no||"─"}</td>
-                  <td className="p-2.5"><button onClick={()=>setDetailId(v.id)} className="font-mono font-bold text-blue-600 hover:underline">{v.plate_no}</button></td>
+                  <td className="p-2.5 font-mono text-muted-foreground tabular-nums">{v.vehicle_no||"─"}</td>
+                  <td className="p-2.5"><button onClick={()=>setDetailId(v.id)} className="font-mono font-bold text-blue-600 hover:underline tabular-nums">{v.plate_no}</button></td>
                   <td className="p-2.5">{v.branch_company||"─"}</td>
                   <td className="p-2.5"><div className="font-medium">{v.vehicle_category||v.vehicle_type||"─"}</div><div className="text-muted-foreground">{v.vehicle_model_type||""}</div></td>
                   <td className="p-2.5">{v.brand||"─"}</td>
-                  <td className="p-2.5">{v.year ? `${v.year}${v.mfg_month?`.${String(v.mfg_month).padStart(2,"0")}`:".01"}` : "─"}</td>
-                  <td className="p-2.5">{v.max_load_kg ? `${Number(v.max_load_kg).toLocaleString()}kg` : v.gross_weight ? `${v.gross_weight}T` : "─"}</td>
-                  <td className="p-2.5">{v.fuel_type||"─"}</td>
-                  <td className="p-2.5"><span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${STATUS_CFG[v.status]?.color}`}>{STATUS_CFG[v.status]?.label||v.status}</span></td>
+                  <td className="p-2.5 text-center tabular-nums">{v.year ? `${v.year}${v.mfg_month?`.${String(v.mfg_month).padStart(2,"0")}`:".01"}` : "─"}</td>
+                  <td className="p-2.5 text-right tabular-nums whitespace-nowrap">{v.max_load_kg ? `${Number(v.max_load_kg).toLocaleString()}kg` : v.gross_weight ? `${v.gross_weight}T` : "─"}</td>
+                  <td className="p-2.5 text-center">{v.fuel_type||"─"}</td>
+                  <td className="p-2.5 text-center"><span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium ${STATUS_CFG[v.status]?.color}`}>{STATUS_CFG[v.status]?.label||v.status}</span></td>
                   <td className="p-2.5">
-                    <div className="flex gap-1">
+                    <div className="flex gap-1 justify-center">
                       <button title="詳細" onClick={()=>setDetailId(v.id)} className="w-7 h-7 flex items-center justify-center rounded border hover:bg-blue-50 text-blue-600"><FileText className="w-3.5 h-3.5"/></button>
                       <button title="編輯" onClick={()=>setEditing(v)} className="w-7 h-7 flex items-center justify-center rounded border hover:bg-gray-50 text-gray-600"><Edit className="w-3.5 h-3.5"/></button>
                       <button title="刪除" onClick={()=>setDeleteTarget(v)} className="w-7 h-7 flex items-center justify-center rounded border hover:bg-red-50 text-red-500"><Trash2 className="w-3.5 h-3.5"/></button>

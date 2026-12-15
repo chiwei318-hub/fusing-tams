@@ -666,8 +666,13 @@ function StatementPanel({ customer }: { customer: Customer }) {
           <table className="w-full text-xs">
             <thead className="bg-muted/60 border-b">
               <tr>
-                {["訂單","取貨日","取貨地址","貨物","司機","金額","付款"].map(h => (
-                  <th key={h} className="px-2 py-2 text-left font-semibold text-muted-foreground">{h}</th>
+                {[
+                  { h: "訂單", a: "text-left" }, { h: "取貨日", a: "text-left" },
+                  { h: "取貨地址", a: "text-left" }, { h: "貨物", a: "text-left" },
+                  { h: "司機", a: "text-left" }, { h: "金額", a: "text-right" },
+                  { h: "付款", a: "text-center" },
+                ].map(({ h, a }) => (
+                  <th key={h} className={`px-2 py-2 ${a} font-semibold text-muted-foreground`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -676,13 +681,13 @@ function StatementPanel({ customer }: { customer: Customer }) {
                 const fs = feeStatusLabel[o.fee_status] ?? { label: o.fee_status, cls: "text-muted-foreground" };
                 return (
                   <tr key={o.id} className="border-b last:border-0 hover:bg-muted/30">
-                    <td className="px-2 py-1.5 font-mono">#{o.id}</td>
-                    <td className="px-2 py-1.5">{o.pickup_date ?? "—"}</td>
+                    <td className="px-2 py-1.5 font-mono tabular-nums">#{o.id}</td>
+                    <td className="px-2 py-1.5 tabular-nums">{o.pickup_date ?? "—"}</td>
                     <td className="px-2 py-1.5 max-w-[160px] truncate">{o.pickup_address ?? "—"}</td>
                     <td className="px-2 py-1.5 max-w-[100px] truncate">{o.cargo_description ?? "—"}</td>
                     <td className="px-2 py-1.5">{o.driver_name ?? "—"}</td>
-                    <td className="px-2 py-1.5 font-semibold">{o.total_fee ? `NT$${Number(o.total_fee).toLocaleString()}` : "—"}</td>
-                    <td className={`px-2 py-1.5 font-semibold ${fs.cls}`}>{fs.label}</td>
+                    <td className="px-2 py-1.5 font-semibold text-right tabular-nums whitespace-nowrap">{o.total_fee ? `NT$${Number(o.total_fee).toLocaleString()}` : "—"}</td>
+                    <td className={`px-2 py-1.5 font-semibold text-center ${fs.cls}`}>{fs.label}</td>
                   </tr>
                 );
               })}

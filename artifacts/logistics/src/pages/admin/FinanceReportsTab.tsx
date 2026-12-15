@@ -20,6 +20,7 @@ import {
   ResponsiveContainer, LineChart, Line, Legend,
 } from "recharts";
 import { apiUrl } from "@/lib/api";
+import { numCell } from "@/lib/format";
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
@@ -139,8 +140,14 @@ function ARAgingPanel() {
             <table className="w-full text-sm">
               <thead className="bg-muted/50 border-b">
                 <tr>
-                  {["客戶 / 企業","帳單類型","筆數","0–30天","31–60天","61–90天","90+天","合計未收","最老帳齡"].map(h => (
-                    <th key={h} className="px-3 py-2 text-left text-xs text-muted-foreground font-medium whitespace-nowrap">{h}</th>
+                  {[
+                    { h: "客戶 / 企業", a: "text-left" }, { h: "帳單類型", a: "text-left" },
+                    { h: "筆數", a: "text-center" },
+                    { h: "0–30天", a: "text-right" }, { h: "31–60天", a: "text-right" },
+                    { h: "61–90天", a: "text-right" }, { h: "90+天", a: "text-right" },
+                    { h: "合計未收", a: "text-right" }, { h: "最老帳齡", a: "text-center" },
+                  ].map(({ h, a }) => (
+                    <th key={h} className={`px-3 py-2 ${a} text-xs text-muted-foreground font-medium whitespace-nowrap`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -149,13 +156,13 @@ function ARAgingPanel() {
                   <tr key={i} className="border-b hover:bg-muted/30 transition-colors">
                     <td className="px-3 py-2 font-medium">{r.entity_name}</td>
                     <td className="px-3 py-2">{r.billing_type === "monthly" ? "月結" : "現結"}</td>
-                    <td className="px-3 py-2 text-center">{r.invoice_count}</td>
-                    <td className="px-3 py-2 text-green-600">{fmtAmt(Number(r.bucket_0_30))}</td>
-                    <td className="px-3 py-2 text-yellow-600">{fmtAmt(Number(r.bucket_31_60))}</td>
-                    <td className="px-3 py-2 text-orange-600">{fmtAmt(Number(r.bucket_61_90))}</td>
-                    <td className="px-3 py-2 text-red-600">{fmtAmt(Number(r.bucket_91_plus))}</td>
-                    <td className="px-3 py-2 font-semibold">{fmtAmt(Number(r.total_outstanding))}</td>
-                    <td className="px-3 py-2">{ageBadge(Number(r.max_age_days ?? 0))}</td>
+                    <td className="px-3 py-2 text-center tabular-nums">{r.invoice_count}</td>
+                    <td className={`px-3 py-2 text-green-600 ${numCell}`}>{fmtAmt(Number(r.bucket_0_30))}</td>
+                    <td className={`px-3 py-2 text-yellow-600 ${numCell}`}>{fmtAmt(Number(r.bucket_31_60))}</td>
+                    <td className={`px-3 py-2 text-orange-600 ${numCell}`}>{fmtAmt(Number(r.bucket_61_90))}</td>
+                    <td className={`px-3 py-2 text-red-600 ${numCell}`}>{fmtAmt(Number(r.bucket_91_plus))}</td>
+                    <td className={`px-3 py-2 font-semibold ${numCell}`}>{fmtAmt(Number(r.total_outstanding))}</td>
+                    <td className="px-3 py-2 text-center">{ageBadge(Number(r.max_age_days ?? 0))}</td>
                   </tr>
                 ))}
                 {!rows.length && (
@@ -275,8 +282,13 @@ function DriverCommissionPanel() {
             <table className="w-full text-sm">
               <thead className="bg-muted/50 border-b">
                 <tr>
-                  {["司機姓名","類型","費率","趟次","訂單收入","抽成金額","平台淨收"].map(h => (
-                    <th key={h} className="px-3 py-2 text-left text-xs text-muted-foreground font-medium whitespace-nowrap">{h}</th>
+                  {[
+                    { h: "司機姓名", a: "text-left" }, { h: "類型", a: "text-left" },
+                    { h: "費率", a: "text-right" }, { h: "趟次", a: "text-center" },
+                    { h: "訂單收入", a: "text-right" }, { h: "抽成金額", a: "text-right" },
+                    { h: "平台淨收", a: "text-right" },
+                  ].map(({ h, a }) => (
+                    <th key={h} className={`px-3 py-2 ${a} text-xs text-muted-foreground font-medium whitespace-nowrap`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -285,11 +297,11 @@ function DriverCommissionPanel() {
                   <tr key={i} className="border-b hover:bg-muted/30 transition-colors">
                     <td className="px-3 py-2 font-medium">{r.driver_name}</td>
                     <td className="px-3 py-2">{driverTypeLabel(r.driver_type)}</td>
-                    <td className="px-3 py-2">{Number(r.commission_rate ?? 0).toFixed(1)}%</td>
-                    <td className="px-3 py-2 text-center">{r.trip_count}</td>
-                    <td className="px-3 py-2">{fmtAmt(Number(r.total_revenue))}</td>
-                    <td className="px-3 py-2 text-orange-600 font-medium">{fmtAmt(Number(r.commission_amount))}</td>
-                    <td className="px-3 py-2 text-green-600 font-medium">{fmtAmt(Number(r.platform_net))}</td>
+                    <td className={`px-3 py-2 ${numCell}`}>{Number(r.commission_rate ?? 0).toFixed(1)}%</td>
+                    <td className="px-3 py-2 text-center tabular-nums">{r.trip_count}</td>
+                    <td className={`px-3 py-2 ${numCell}`}>{fmtAmt(Number(r.total_revenue))}</td>
+                    <td className={`px-3 py-2 text-orange-600 font-medium ${numCell}`}>{fmtAmt(Number(r.commission_amount))}</td>
+                    <td className={`px-3 py-2 text-green-600 font-medium ${numCell}`}>{fmtAmt(Number(r.platform_net))}</td>
                   </tr>
                 ))}
                 {!rows.length && !isLoading && (
@@ -392,8 +404,14 @@ function GrossMarginPanel() {
             <table className="w-full text-sm">
               <thead className="bg-muted/50 border-b">
                 <tr>
-                  {["月份","訂單數","總收入","司機成本","加盟成本","毛利","毛利率","企業","散客"].map(h => (
-                    <th key={h} className="px-3 py-2 text-left text-xs text-muted-foreground font-medium whitespace-nowrap">{h}</th>
+                  {[
+                    { h: "月份", a: "text-left" }, { h: "訂單數", a: "text-center" },
+                    { h: "總收入", a: "text-right" }, { h: "司機成本", a: "text-right" },
+                    { h: "加盟成本", a: "text-right" }, { h: "毛利", a: "text-right" },
+                    { h: "毛利率", a: "text-right" }, { h: "企業", a: "text-center" },
+                    { h: "散客", a: "text-center" },
+                  ].map(({ h, a }) => (
+                    <th key={h} className={`px-3 py-2 ${a} text-xs text-muted-foreground font-medium whitespace-nowrap`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -403,20 +421,20 @@ function GrossMarginPanel() {
                   return (
                     <tr key={r.month} className="border-b hover:bg-muted/30 transition-colors">
                       <td className="px-3 py-2 font-medium">{r.month}</td>
-                      <td className="px-3 py-2 text-center">{r.order_count}</td>
-                      <td className="px-3 py-2">{fmtAmt(Number(r.gross_revenue))}</td>
-                      <td className="px-3 py-2 text-orange-600">{fmtAmt(Number(r.driver_cost))}</td>
-                      <td className="px-3 py-2 text-purple-600">{fmtAmt(Number(r.franchise_cost))}</td>
-                      <td className="px-3 py-2 font-semibold text-green-600">{fmtAmt(Number(r.gross_profit))}</td>
-                      <td className="px-3 py-2">
-                        <span className={`font-semibold ${
+                      <td className="px-3 py-2 text-center tabular-nums">{r.order_count}</td>
+                      <td className={`px-3 py-2 ${numCell}`}>{fmtAmt(Number(r.gross_revenue))}</td>
+                      <td className={`px-3 py-2 text-orange-600 ${numCell}`}>{fmtAmt(Number(r.driver_cost))}</td>
+                      <td className={`px-3 py-2 text-purple-600 ${numCell}`}>{fmtAmt(Number(r.franchise_cost))}</td>
+                      <td className={`px-3 py-2 font-bold text-green-700 bg-green-50/60 ${numCell}`}>{fmtAmt(Number(r.gross_profit))}</td>
+                      <td className={`px-3 py-2 ${numCell}`}>
+                        <span className={`font-bold ${
                           marginPct >= 30 ? "text-green-600" : marginPct >= 15 ? "text-yellow-600" : "text-red-500"
                         }`}>
                           {marginPct.toFixed(1)}%
                         </span>
                       </td>
-                      <td className="px-3 py-2 text-center">{r.enterprise_orders}</td>
-                      <td className="px-3 py-2 text-center">{r.retail_orders}</td>
+                      <td className="px-3 py-2 text-center tabular-nums">{r.enterprise_orders}</td>
+                      <td className="px-3 py-2 text-center tabular-nums">{r.retail_orders}</td>
                     </tr>
                   );
                 })}
