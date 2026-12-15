@@ -53,6 +53,7 @@ const QuickOrder         = lazy(() => import("@/pages/QuickOrder"));
 const QuickTrack         = lazy(() => import("@/pages/QuickTrack"));
 const PublicTrack        = lazy(() => import("@/pages/PublicTrack"));
 const Landing            = lazy(() => import("@/pages/Landing"));
+const DesignSystem       = lazy(() => import("@/pages/DesignSystem"));
 const DriverJoinPage     = lazy(() => import("@/pages/DriverJoinPage"));
 const FleetJoinPage      = lazy(() => import("@/pages/FleetJoinPage"));
 const CustomerRegister   = lazy(() => import("@/pages/register/CustomerRegister"));
@@ -276,6 +277,9 @@ function AppRouter() {
   }
   if (location === "/chat") {
     return <AIChat />;
+  }
+  if (location === "/design-system") {
+    return <DesignSystem />;
   }
   if (location === "/driver-join") {
     return <DriverJoinPage />;
