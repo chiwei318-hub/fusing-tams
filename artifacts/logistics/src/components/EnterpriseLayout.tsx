@@ -102,11 +102,11 @@ export function EnterpriseLayout({ children, session, onLogout }: { children: Re
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
-      <aside className="bg-[#0d2d6e] text-white flex flex-col w-full md:w-60 md:min-h-screen md:sticky md:top-14 md:h-[calc(100svh-3.5rem)] shrink-0">
+    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+      <aside className="bg-sidebar text-sidebar-foreground flex flex-col w-full md:w-60 md:min-h-screen md:sticky md:top-14 md:h-[calc(100svh-3.5rem)] shrink-0">
         <div className="px-5 pt-5 pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
+            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shrink-0 shadow-lg shadow-primary/30">
               <Building2 className="w-5 h-5 text-white" />
             </div>
             <div className="min-w-0">
@@ -121,7 +121,7 @@ export function EnterpriseLayout({ children, session, onLogout }: { children: Re
             </div>
           )}
           {session.priorityDispatch && (
-            <div className="mt-2 flex items-center gap-1.5 bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-semibold px-2.5 py-1 rounded-full w-fit">
+            <div className="mt-2 flex items-center gap-1.5 bg-warning/20 border border-warning/40 text-warning text-xs font-semibold px-2.5 py-1 rounded-full w-fit">
               <Zap className="w-3 h-3" />
               優先派車客戶
             </div>
@@ -167,8 +167,8 @@ export function EnterpriseLayout({ children, session, onLogout }: { children: Re
         </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 min-w-0">
-        <div className="max-w-5xl mx-auto">
+      <main className="flex-1 px-3 md:px-4 py-2 md:py-3 min-w-0">
+        <div className="w-full max-w-full">
           {children}
         </div>
       </main>

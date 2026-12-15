@@ -1,0 +1,79 @@
+---
+description: 富詠運輸 TMS 全系統 UI/UX 設計規範（企業級物流調度/ERP 風格）。新增或修改任何前端頁面、元件、樣式時必須遵循。
+alwaysApply: true
+---
+
+# 富詠運輸 TMS · UI/UX 設計系統規範
+
+> 主前端：`artifacts/logistics`（React + Vite + Tailwind v4 + shadcn/ui）。
+> 共用設計架構位於 `src/index.css`（token）與 `src/styles/*.css`。
+> **禁止每個頁面自行設計一套樣式；禁止重複建立相同功能的 CSS；禁止用 `!important` 覆蓋設計系統。**
+
+## 1. 一律使用共用元件與 token
+
+- 優先使用 `@/components/ui/*`（shadcn）與 `@/components/*` 共用元件。
+- 顏色、字級、間距、圓角、控制高度一律使用 CSS 變數 / Tailwind token，**不要**寫死 hex 或使用原生色票（如 `bg-blue-600`、`text-slate-700`）。
+  - 背景 `bg-background`、卡片 `bg-card`、文字 `text-foreground`、次要文字 `text-muted-foreground`、邊框 `border-border`。
+  - 操作/主色 `bg-primary text-primary-foreground`；側欄/品牌深藍 `bg-sidebar`。
+  - 狀態：成功 `text-success`/`bg-success`、警告 `text-warning`、危險 `text-destructive`、表頭 `bg-table-head`。
+
+## 2. 企業級配色（唯一色票，定義於 index.css）
+
+| 用途 | 色票 | Token |
+|---|---|---|
+| 主色（品牌/側欄） | `#16324F` | `--sidebar` |
+| 操作色 | `#1D4ED8` | `--primary` / `--ring` |
+| 背景 | `#F4F6F9` | `--background` |
+| 卡片 | `#FFFFFF` | `--card` |
+| 表頭 | `#EAF0F6` | `--table-head` / `--secondary` |
+| 文字 | `#172B4D` | `--foreground` |
+| 次要文字 | `#64748B` | `--muted-foreground` |
+| 邊框 | `#DCE3EB` | `--border` |
+| 成功 | `#15803D` | `--success` |
+| 警告 | `#B45309` | `--warning` |
+| 危險 | `#DC2626` | `--destructive` |
+
+整體風格參考成熟企業級 ERP、物流調度系統與專業 SaaS 管理後台。不使用舊版金色/橘色作為主要操作色。
+
+## 3. 統一尺度
+
+- 字級：頁面標題 20px（`.fy-page-title`）、區塊標題 16px（`.fy-section-title`）、一般 14px、輔助 12–13px。
+- 控制高度：按鈕 / 輸入框 / 下拉選單 34px；表格表頭 38px；一般資料列 40–48px；雙行列 52–60px。
+- 圓角：控制項 `rounded-md`（6px）、卡片 `rounded-lg`（8px）。
+- 內距：主內容左右 12–16px、上下 8–12px；區塊間距 8–12px；元件間距 6–8px。
+- 主內容寬度 100% 可用空間（後台/企業端不加 `max-w-*` 置中限制）。
+
+## 4. 排版與對齊
+
+- 資料表格使用全部可用寬度；表單依內容決定合理欄寬，**禁止所有欄位無差別等寬、禁止短欄位占整排**。
+- 欄位垂直置中。水平對齊：
+  - 置中：日期、時間、工號、姓名、車牌、狀態、操作按鈕。
+  - 靠左：客戶、地址、路線、備註。
+  - 靠右：金額、運費、薪資、成本、損益 → 使用千分位 + 等寬數字（`.fy-num` 或 `tabular-nums`）。
+- 搜尋 / 篩選 / 日期 / 常用操作優先橫向排列（`.fy-toolbar`）；低頻操作收進「更多」選單；長篇說明改收合式（`<details>`）。
+- 消除：左右大量留白、上下無效空間、文字重疊、輸入框覆蓋、表頭資料錯位、按鈕大小不一、過度卡片、重複資訊、不必要水平捲動、過大統計區塊。
+
+## 5. 響應式
+
+- 桌機高資訊密度；手機易點擊、高對比，**主要按鈕高度 ≥ 44px**。
+- 任何容器不得造成整頁水平捲動（固定寬度請加 `max-w-full`）。
+- 須在 1920 / 1536 / 1440 / 1366 / 1280 / 768 / 390 寬度下正常。
+- 登入頁、單一表單、列印報表依用途保留合理寬度，不強制拉滿。
+
+## 6. 共用樣式工具類（`src/styles/*`）
+
+- 版面：`.fy-page`、`.fy-page-header`、`.fy-section`、`.fy-toolbar`、`.fy-grid`
+- 表格：`.fy-table-wrap` / `.fy-table`（表頭 38px、列 44px、`--2line` 雙行），對齊 `.fy-cell-center/-left/-right/-num`
+- 表單：`.fy-form`（12 欄格）、`.fy-field`、`.fy-col-{1..12}`、`.fy-input/.fy-select/.fy-textarea`
+- 按鈕：`.fy-btn` + `.fy-btn-primary/-secondary/-outline/-danger`
+- 狀態標籤：`.fy-badge` + `.fy-badge-neutral/-info/-success/-warning/-danger`
+- 數字：`.fy-num`（靠右等寬）、`.tnum`
+
+## 7. 不可破壞
+
+- 只改 UI / 排版 / 操作體驗。不得改資料庫、API、商業邏輯、派車規則、薪資/財務計算、權限、登入驗證、路由、匯入匯出。
+- 保留既有 JavaScript 事件綁定與必要的 DOM 識別（`id` / `data-*` / `role`）、拖曳、快捷鍵、列印、動態更新。
+
+## 8. 驗收
+
+- 新增/修改頁面後，執行 `node artifacts/logistics/tests/ui-audit.mjs`（需先啟動 dev server）確認：無水平捲軸、無元件溢出、無新增 JS 錯誤、各解析度正常。

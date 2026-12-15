@@ -135,6 +135,13 @@ async function run() {
   const okCount = report.filter((r) => r.ok).length;
   console.log(`\n=== ${okCount}/${total} routes clean (no horizontal scroll at any resolution) ===`);
   await browser.close();
+
+  // 回歸測試模式：AUDIT_STRICT=1 時，任何頁面在任一解析度出現水平捲軸即失敗
+  if (process.env.AUDIT_STRICT === "1" && okCount < total) {
+    const bad = report.filter((r) => !r.ok).map((r) => r.name);
+    console.error(`\nFAIL: 以下頁面出現水平捲軸/溢出：${bad.join(", ")}`);
+    process.exit(1);
+  }
 }
 
 run().catch((e) => { console.error(e); process.exit(1); });

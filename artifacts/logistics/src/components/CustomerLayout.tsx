@@ -57,7 +57,7 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
       </header>
-      <main className="flex-1 overflow-y-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <main className="flex-1 overflow-y-auto w-full px-3 sm:px-4 py-3 sm:py-4">
         {children}
       </main>
     </div>

@@ -34,7 +34,7 @@ export default function Landing() {
       <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
         style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "48px 48px" }} />
       {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full pointer-events-none"
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] max-w-full h-[300px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(ellipse, rgba(59,130,246,0.1) 0%, transparent 70%)" }} />
 
       {/* ── NAV ── */}

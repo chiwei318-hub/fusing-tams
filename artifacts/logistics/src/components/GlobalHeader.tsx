@@ -19,15 +19,15 @@ export function GlobalHeader() {
           />
           {/* Fallback if logo.png not found */}
           <div className="hidden items-center gap-2">
-            <div className="bg-[#1a3a8f] p-1.5 rounded-lg">
+            <div className="bg-primary p-1.5 rounded-lg">
               <Truck className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-base text-[#1a3a8f]">富詠運輸</span>
+            <span className="font-bold text-base text-primary">富詠運輸</span>
           </div>
         </div>
 
         {/* Right: System Name */}
-        <span className="font-bold text-sm sm:text-base text-[#1a3a8f] tracking-wide whitespace-nowrap">
+        <span className="font-bold text-sm sm:text-base text-primary tracking-wide whitespace-nowrap">
           富詠運輸系統
         </span>
       </div>

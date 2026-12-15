@@ -160,14 +160,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex h-full w-full bg-background overflow-hidden">
         <AppSidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
-          <header className="h-12 flex items-center gap-3 px-4 md:px-6 bg-card border-b shrink-0">
+          <header className="h-12 flex items-center gap-3 px-3 md:px-4 bg-card border-b shrink-0">
             <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
             <span className="text-sm font-semibold text-foreground hidden md:block">
               後台管理
             </span>
           </header>
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-            <div className="max-w-7xl mx-auto">{children}</div>
+          {/* 主內容：佔滿可用寬度，統一內距（左右 12–16px、上下 8–12px），高資訊密度 */}
+          <main className="flex-1 overflow-y-auto px-3 md:px-4 py-2 md:py-3">
+            <div className="w-full max-w-full">{children}</div>
           </main>
         </div>
       </div>

@@ -29,7 +29,7 @@ export function DriverLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="h-full bg-slate-50 flex flex-col overflow-hidden pb-16 md:pb-0 md:flex-row">
+    <div className="h-full bg-background flex flex-col overflow-hidden pb-16 md:pb-0 md:flex-row">
       {/* Mobile top bar / Desktop left sidebar */}
       <header className="bg-primary text-primary-foreground shrink-0 z-30 shadow-md md:h-full md:w-52 md:flex md:flex-col md:shadow-xl">
 
@@ -88,7 +88,7 @@ export function DriverLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto w-full px-4 sm:px-6 md:px-8 py-5 md:py-8">
+      <main className="flex-1 overflow-y-auto w-full px-3 sm:px-4 py-3 md:py-4">
         <div className="max-w-2xl md:max-w-3xl mx-auto">
           {children}
         </div>
