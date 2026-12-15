@@ -116,7 +116,7 @@ function FleetCell({
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
 
-  if (!entry) return <td className="border border-gray-100 px-2 py-2 bg-gray-50/30" />;
+  if (!entry) return <td className="border border-gray-100 px-2 py-1 bg-gray-50/30" />;
 
   const fleet = entry.fleet_name;
   const done  = entry.done;
@@ -128,7 +128,7 @@ function FleetCell({
   }
 
   return (
-    <td className={`border border-gray-100 px-1 py-1 text-center text-xs relative
+    <td className={`border border-gray-100 px-1 py-0.5 text-center text-xs relative
       ${done ? "bg-green-50" : fleet ? "bg-blue-50" : ""}`}>
       {saving ? (
         <RefreshCw className="h-3 w-3 animate-spin text-gray-400 mx-auto" />
@@ -669,7 +669,7 @@ export default function DispatchTab({
           <table className="text-sm border-collapse w-full">
             <thead>
               <tr className="bg-gray-50">
-                <th className="border border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-600 whitespace-nowrap sticky left-0 bg-gray-50 z-10 min-w-[140px]">
+                <th className="border border-gray-200 px-2.5 py-1.5 text-left text-xs font-semibold text-gray-600 whitespace-nowrap sticky left-0 bg-gray-50 z-10 min-w-[128px]">
                   <div className="flex items-center gap-1.5">
                     <input
                       type="checkbox"
@@ -682,7 +682,7 @@ export default function DispatchTab({
                 </th>
                 {data.dates.map(d => (
                   <th key={d}
-                    className={`border border-gray-200 px-2 py-2 text-center text-xs font-semibold whitespace-nowrap min-w-[80px] ${isToday(d) ? "bg-orange-50 text-orange-700" : "text-gray-600"}`}>
+                    className={`border border-gray-200 px-2 py-1.5 text-center text-xs font-semibold whitespace-nowrap min-w-[66px] ${isToday(d) ? "bg-orange-50 text-orange-700" : "text-gray-600"}`}>
                     <div>{fmtDate(d)}</div>
                     <div className={`text-[10px] font-normal ${isToday(d) ? "text-orange-500" : "text-gray-400"}`}>
                       週{dayOfWeek(d)}{isToday(d) ? " 今" : ""}
@@ -727,7 +727,7 @@ export default function DispatchTab({
                 const routeOrderIds = Object.values(route.dates).map(e => e.order_id);
                 return (
                   <tr key={route.route_id} className={`hover:bg-gray-50/50 ${isSelected ? "bg-blue-50" : ""}`}>
-                    <td className={`border border-gray-100 px-2 py-1.5 sticky left-0 z-10 ${isSelected ? "bg-blue-50" : "bg-white"}`}>
+                    <td className={`border border-gray-100 px-2 py-1 sticky left-0 z-10 ${isSelected ? "bg-blue-50" : "bg-white"}`}>
                       <div className="flex items-center gap-1.5">
                         <input
                           type="checkbox"
