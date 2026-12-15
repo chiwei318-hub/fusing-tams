@@ -29,9 +29,9 @@ export function DriverLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="h-full bg-slate-50 flex flex-col overflow-hidden pb-16 md:pb-0 md:flex-row">
+    <div className="h-full bg-background flex flex-col overflow-hidden pb-16 md:pb-0 md:flex-row">
       {/* Mobile top bar / Desktop left sidebar */}
-      <header className="bg-primary text-primary-foreground shrink-0 z-30 shadow-md md:h-full md:w-52 md:flex md:flex-col md:shadow-xl">
+      <header className="bg-sidebar text-sidebar-foreground shrink-0 z-30 shadow-md md:h-full md:w-52 md:flex md:flex-col md:shadow-xl">
 
         {/* Mobile: compact top bar */}
         <div className="flex items-center gap-2 px-4 h-10 md:hidden border-b border-white/10">
@@ -95,7 +95,7 @@ export function DriverLayout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-30 md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-lg z-30 md:hidden">
         <div className="max-w-xl mx-auto flex">
           {navItems.map((item) => {
             const active = item.exact

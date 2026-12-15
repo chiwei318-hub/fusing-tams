@@ -25,8 +25,8 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
   }, [user?.id]);
 
   return (
-    <div className="h-full bg-gradient-to-b from-blue-50 to-white flex flex-col overflow-hidden">
-      <header className="bg-white border-b shadow-sm shrink-0">
+    <div className="h-full bg-background flex flex-col overflow-hidden">
+      <header className="bg-card border-b border-border shadow-sm shrink-0">
         <div className="w-full px-4 sm:px-6 lg:px-8 h-12 flex items-center gap-3">
           {isHome ? (
             <Button variant="ghost" size="icon" asChild className="shrink-0 -ml-2 w-9 h-9" title="回首頁功能表">

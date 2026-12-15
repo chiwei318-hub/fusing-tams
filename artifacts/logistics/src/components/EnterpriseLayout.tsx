@@ -102,8 +102,8 @@ export function EnterpriseLayout({ children, session, onLogout }: { children: Re
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
-      <aside className="bg-[#0d2d6e] text-white flex flex-col w-full md:w-60 md:min-h-screen md:sticky md:top-14 md:h-[calc(100svh-3.5rem)] shrink-0">
+    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+      <aside className="bg-sidebar text-sidebar-foreground flex flex-col w-full md:w-60 md:min-h-screen md:sticky md:top-14 md:h-[calc(100svh-3.5rem)] shrink-0">
         <div className="px-5 pt-5 pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
@@ -111,7 +111,7 @@ export function EnterpriseLayout({ children, session, onLogout }: { children: Re
             </div>
             <div className="min-w-0">
               <p className="font-black text-sm leading-tight truncate">{session.companyName}</p>
-              <p className="text-blue-300 text-xs mt-0.5">{session.accountCode}</p>
+              <p className="text-sidebar-foreground/60 text-xs mt-0.5">{session.accountCode}</p>
             </div>
           </div>
           {session.subAccount && (
